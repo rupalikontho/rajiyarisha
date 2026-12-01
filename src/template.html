@@ -57,7 +57,15 @@
       "email": "mailto:rupalikonthostudio@gmail.com",
       "telephone": "+8801638763367",
       "nationality": {"@type": "Country", "name": "Bangladesh"},
-      "sameAs": []
+      "sameAs": [
+        "https://www.youtube.com/@RajiyaRisha",
+        "https://www.facebook.com/rajiyarishaofficial",
+        "https://www.instagram.com/rajiyarishaofficial",
+        "https://www.tiktok.com/@rajiya_risha",
+        "https://open.spotify.com/artist/3TnG8wGwmHNVhdqoihmJ0g",
+        "https://audiomack.com/rajiyarisha",
+        "https://soundcloud.com/rajiya_risha"
+      ]
     }
   ]
 }
@@ -329,6 +337,11 @@ h2.display em{color:var(--jade)}
 .socials a{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(28,20,22,.18);border-radius:999px;font-size:.85rem;transition:.3s}
 .socials a:hover{background:var(--jade);color:#fff;border-color:var(--jade)}
 .socials svg{width:15px;height:15px;fill:currentColor}
+.fsocial{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+.fsocial a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,137,58,.4);color:var(--ink2);transition:.3s}
+.fsocial a:hover{background:var(--jade);border-color:var(--jade);color:#fff;transform:translateY(-2px)}
+.fsocial svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:420px){.fsocial{gap:7px}.fsocial a{width:40px;height:40px}.fsocial svg{width:16px;height:16px}}
 
 .family-card{position:relative;max-width:1040px;background:#fff;border-radius:32px;padding:90px 40px 70px;border:1px solid rgba(184,137,58,.3);box-shadow:0 50px 100px -60px rgba(122,31,43,.45);overflow:hidden}
 .family-card::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:inherit;
@@ -482,9 +495,9 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
         <p><span data-i18n="rel_desc">Soft vocals, sincere words and melodies made for remembrance. Tap any track to play it right here.</span></p>
         <ul class="tracklist" id="tracklist"></ul>
         <div class="listen">
-          <a class="pill pill-dark" href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify <span class="ar">↗</span></a>
-          <a class="pill pill-line" href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music</a>
-          <a class="pill pill-line" href="https://music.youtube.com/" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="pill pill-dark" href="https://open.spotify.com/artist/3TnG8wGwmHNVhdqoihmJ0g" target="_blank" rel="noopener">Spotify <span class="ar">↗</span></a>
+          <a class="pill pill-line" href="https://audiomack.com/rajiyarisha" target="_blank" rel="noopener">Audiomack</a>
+          <a class="pill pill-line" href="https://soundcloud.com/rajiya_risha" target="_blank" rel="noopener">SoundCloud</a>
         </div>
       </div>
     </div>
@@ -497,7 +510,7 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
     <div class="label rv"><b>02</b> <span data-i18n="nav_videos">videos</span></div>
     <div class="vhead">
       <h2 class="display split"><span data-i18n="watch_listen">Watch &amp; <em>listen</em></span></h2>
-      <a class="pill pill-line rv" href="https://www.youtube.com/watch?v=QNkQRNDFTjY" target="_blank" rel="noopener"><span data-i18n="more_yt">More on YouTube</span> <span class="ar">↗</span></a>
+      <a class="pill pill-line rv" href="https://www.youtube.com/@RajiyaRisha" target="_blank" rel="noopener"><span data-i18n="more_yt">More on YouTube</span> <span class="ar">↗</span></a>
     </div>
     <div class="feature rv" id="vfeature"></div>
   </div>
@@ -558,11 +571,13 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
     </form>
     <div class="join-ok" id="joinOk"></div>
     <div class="socials rv">
-      <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1h-3.6C10 1 9.2 3.9 9.2 5.8V8H7v4h2.2v11H14V12h3.2l.4-4z"/></svg>Facebook</a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2z"/></svg>Instagram</a>
-      <a href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 3.8 1.2z"/></svg>TikTok</a>
-      <a href="https://open.spotify.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-1 .2c-2.7-1.6-6-2-10-1.1a.7.7 0 1 1-.3-1.3c4.3-1 8-.6 11 1.2.3.2.4.7.3 1zm1.4-3a.9.9 0 0 1-1.2.3c-3-1.9-7.7-2.4-11.3-1.3a.9.9 0 0 1-.5-1.7c4.1-1.2 9.2-.6 12.7 1.5.4.3.5.8.3 1.2zm.1-3.2C14.9 8.6 8.9 8.4 5.5 9.4a1 1 0 1 1-.6-2c4-1.2 10.5-1 14.6 1.5a1 1 0 0 1-1 1.8z"/></svg>Spotify</a>
+      <a href="https://www.youtube.com/@RajiyaRisha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
+      <a href="https://www.facebook.com/rajiyarishaofficial" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+      <a href="https://www.instagram.com/rajiyarishaofficial" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@rajiya_risha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a>
+      <a href="https://open.spotify.com/artist/3TnG8wGwmHNVhdqoihmJ0g" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+      <a href="https://audiomack.com/rajiyarisha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-audiomack"/></svg>Audiomack</a>
+      <a href="https://soundcloud.com/rajiya_risha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-soundcloud"/></svg>SoundCloud</a>
     </div>
   </div>
 </section>
@@ -608,7 +623,9 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
 
 <!-- ================= FOOTER ================= -->
 <footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036 27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388 5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388 5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912.056-1.28.07-1.69.063-4.948-.006-3.258-.02-3.667-.081-4.947-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123 5.86 5.86 0 0 0-2.128-1.38C19.074.322 18.202.12 16.924.066 15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895 3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228-.06-1.264-.072-1.644-.08-4.848-.006-3.204.006-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417 1.265-.06 1.644-.072 4.848-.08 3.203-.006 3.583.006 4.85.062 1.168.05 1.804.244 2.227.408.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227.06 1.265.074 1.645.08 4.848.005 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.805-.408 2.23-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024 6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16 4 4 0 0 1 8 12.008"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></symbol><symbol id="i-spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0m5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02m1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6s.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2m.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3"/></symbol><symbol id="i-audiomack" viewBox="0 0 24 24"><path d="M.331 11.378s.542-.089.765.144.077.716-.22.724c-.296.01-.57.063-.764-.144a.444.444 0 0 1 .219-.724m5.881 3.293c-.052.01-.107-.018-.164-.06-.388-.54-.529-2.392-.707-2.502-.185-.114-.854 1.026-2.186.903-.557-.051-1.124-.412-1.457-.662.03-.42.036-1.403.865-1.083.504.194 1.367.726 2.125-.23.838-1.058 1.3-.75 1.577-.52s.092 1.425.506 1.09c.413-.334 2.082-2.41 2.082-2.41s1.292-1.303 1.49.067 1.04 2.888 1.263 2.845 2.822-5.325 3.195-5.666 1.625-.296 1.565.578-.187 6.308-.187 6.308-.147 1.531.093.713c.099-.34.206-.645.339-1.003a989 989 0 0 0 2.278-7.368l.317-1.09a4 4 0 0 1 .097-.33c.046-.154.076-.255.086-.282.024-.068.092-.12.188-.157.097-.061.2-.064.317-.067.302-.027.69.012 1.04.112.102 0 .212.037.317.112s.006 0 .015.01c.003 0 .005 0 .008.01a.5.5 0 0 1 .098.095c.001 0 .002 0 .004.01a1 1 0 0 1 .051.073c.196.286.315.814.195 1.75-.3 2.335-.531 7.14-.531 7.14s-.047.229.435-.783q.027-.051.058-.098a.4.4 0 0 0 .091-.085c.298-.354 1.097-.563 1.651-.558.234.028.43.087.547.16.218.333.09 1.562.09 1.562-.462.043-1.341.291-1.653.337-.311.046-.785 2.07-1.443 1.863s-2.125-1.127-2.125-1.253a98 98 0 0 1 .152-1.87v-.014c.022-.273.003-.392-.123-.12-.109.235-.581 1.736-1.108 3.371-.056.143-1.051 3.156-1.182 3.523-.156.427-.287.753-.377.921-.138.187-.324.304-.583.226-.646-.196-1.465-1.09-1.473-1.31-.015-1.251.06-7.974-.242-7.414-.311.575-2.73 4.561-2.73 4.561-.04.01-.07.01-.106.01-.172-.019-.437-.074-.51-.238q-.007-.014-.013-.028l-.014-.04c-.033-.11-.046-.23-.075-.327a41 41 0 0 0-.463-1.42c-.279-.909-.566-1.837-.613-1.94-.092-.2-.227-.116-.347 0-.54.458-1.687 2.48-2.723 2.59"/></symbol><symbol id="i-soundcloud" viewBox="0 0 24 24"><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.75.75 0 0 1 .452-.724s.75-.513 2.333-.513a5.36 5.36 0 0 1 2.763.755 5.43 5.43 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373M10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0M9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0m-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0m-1.647.77a26.1 26.1 0 0 1-.008 7.147.272.272 0 0 1-.542 0 28 28 0 0 1 0-7.147.275.275 0 0 1 .55 0m-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0m-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0"/></symbol></defs></svg>
   <div class="bigname">Rajiya Risha</div>
+  <div class="wrap fsocial"><a href="https://www.youtube.com/@RajiyaRisha" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://www.facebook.com/rajiyarishaofficial" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.instagram.com/rajiyarishaofficial" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://www.tiktok.com/@rajiya_risha" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a><a href="https://open.spotify.com/artist/3TnG8wGwmHNVhdqoihmJ0g" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a><a href="https://audiomack.com/rajiyarisha" target="_blank" rel="noopener" aria-label="Audiomack" title="Audiomack"><svg aria-hidden="true"><use href="#i-audiomack"/></svg></a><a href="https://soundcloud.com/rajiya_risha" target="_blank" rel="noopener" aria-label="SoundCloud" title="SoundCloud"><svg aria-hidden="true"><use href="#i-soundcloud"/></svg></a></div>
   <div class="wrap fbar">
     <span>© <span id="yr"></span> Rajiya Risha · rajiyarisha.com</span>
     <nav class="flangs"><a href="/" data-l="en" hreflang="en" lang="en">English</a><a href="/bn/" data-l="bn" hreflang="bn" lang="bn">বাংলা</a><a href="/hi/" data-l="hi" hreflang="hi" lang="hi">हिन्दी</a><a href="/ur/" data-l="ur" hreflang="ur" lang="ur">اردو</a><a href="/ar/" data-l="ar" hreflang="ar" lang="ar">العربية</a></nav>
