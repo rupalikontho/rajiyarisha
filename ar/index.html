@@ -338,10 +338,9 @@ h2.display em{color:var(--jade)}
 #family h2{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,9vw,8rem);line-height:.9;letter-spacing:-.03em;position:relative}
 #family h2 em{color:var(--jade)}
 #family p{max-width:520px;margin:24px auto 0;opacity:.8;line-height:1.7;position:relative}
-.join{position:relative;display:flex;max-width:560px;margin:40px auto 0;border:1px solid rgba(28,20,22,.18);border-radius:999px;padding:6px;background:#fff;box-shadow:0 10px 30px -18px rgba(122,31,43,.35)}
-.join input{flex:1;background:none;border:0;outline:none;color:var(--ink);padding:0 20px;font-size:1rem;font-family:inherit;min-width:0}
-.join input::placeholder{color:var(--mute)}
-.join-ok{position:relative;margin-top:18px;color:var(--jade);min-height:1.4em;font-size:.95rem}
+.join-cta{position:relative;margin-top:40px;display:flex;justify-content:center}
+.join-cta .pill{display:inline-flex;align-items:center;gap:10px}
+.join-cta svg{width:20px;height:20px;fill:currentColor}
 .socials{position:relative;display:flex;justify-content:center;gap:12px;margin-top:50px;flex-wrap:wrap}
 .socials a{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(28,20,22,.18);border-radius:999px;font-size:.85rem;transition:.3s}
 .socials a:hover{background:var(--jade);color:#fff;border-color:var(--jade)}
@@ -413,7 +412,7 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
       <a href="#music"><span data-i18n="nav_music">الأناشيد</span></a>
       <a href="#videos"><span data-i18n="nav_videos">الفيديو</span></a>
       <a href="#about"><span data-i18n="nav_about">نبذة</span></a>
-      <a href="#live"><span data-i18n="nav_live">الحفلات</span></a>
+      <a href="#live" class="live-link" hidden><span data-i18n="nav_live">الحفلات</span></a>
       <a href="#contact"><span data-i18n="nav_booking">تواصل</span></a>
     </nav>
     <div class="right">
@@ -438,7 +437,7 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
   <a href="#music"><span data-i18n="nav_music">الأناشيد</span></a>
   <a href="#videos"><span data-i18n="nav_videos">الفيديو</span></a>
   <a href="#about"><span data-i18n="nav_about">نبذة</span></a>
-  <a href="#live"><span data-i18n="nav_live">الحفلات</span></a>
+  <a href="#live" class="live-link" hidden><span data-i18n="nav_live">الحفلات</span></a>
   <a href="#family"><em><span data-i18n="join_short">انضم إلى العائلة</span></em></a>
   <a href="#contact"><span data-i18n="nav_booking">تواصل</span></a>
 </div>
@@ -551,7 +550,7 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
 <div class="iznik" aria-hidden="true"></div>
 
 <!-- ================= LIVE ================= -->
-<section id="live">
+<section id="live" hidden>
   <div class="wrap">
     <div class="label rv"><b>04</b> <span data-i18n="label_live">الحفلات القادمة</span></div>
     <h2 class="display split" style="margin-top:40px"><span data-i18n="on_stage">على <em>المسرح</em></span></h2>
@@ -573,12 +572,8 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
   <div class="geo"></div>
   <div class="wrap family-card">
     <h2 class="split"><span data-i18n="family_title">انضم إلى عائلة <em>ريشا</em></span></h2>
-    <p class="rv"><span data-i18n="family_desc">الإصدارات الجديدة، ومواعيد الحفلات، وما وراء الكواليس — مباشرةً إلى بريدك.</span></p>
-    <form class="join rv" id="joinForm">
-      <input type="email" required placeholder="your@email.com" aria-label="Email">
-      <button class="pill pill-light" type="submit"><span data-i18n="subscribe">اشترك</span></button>
-    </form>
-    <div class="join-ok" id="joinOk"></div>
+    <p class="rv"><span data-i18n="family_desc">الإصدارات الجديدة، ومواعيد الحفلات، وما وراء الكواليس — تابعونا على منصّتكم المفضّلة.</span></p>
+    <div class="join-cta rv"><a class="pill pill-dark" href="https://www.youtube.com/@RajiyaRisha?sub_confirmation=1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span data-i18n="yt_sub">اشترك على YouTube</span></a></div>
     <div class="socials rv">
       <a href="https://www.youtube.com/@RajiyaRisha" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
       <a href="https://www.facebook.com/rajiyarishaofficial" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
@@ -594,7 +589,7 @@ footer{background:var(--paper2);color:var(--ink);border-top:1px solid rgba(184,1
 <!-- ================= BOOKING ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="label rv"><b>05</b> <span data-i18n="label_booking">التواصل</span></div>
+    <div class="label rv"><b id="contactNo">05</b> <span data-i18n="label_booking">التواصل</span></div>
     <div class="book">
       <div class="info">
         <h2 class="display split"><span data-i18n="invite">وجّه <em>دعوة</em></span></h2>
@@ -655,11 +650,12 @@ const VIDEOS=[
   {id:"dCGB4JWDFo8", title:""}
 ];
 const GRADS=[["#c4495a","#4d121a"],["#d9a066","#7a4a33"],["#b8893a","#5a3d12"],["#a3283a","#2a0a10"],["#e0b8a8","#8a4a42"],["#9a7230","#3a2a10"]];
+/* Upcoming events. Past dates disappear by themselves; when the list has no
+   upcoming event, the whole "live" section + menu link are hidden automatically.
+   (আসন্ন অনুষ্ঠান এখানে যোগ করুন। কোনো অনুষ্ঠান না থাকলে "live" অংশটা নিজে থেকেই লুকিয়ে যাবে।)
+   Example / উদাহরণ:
+   {date:"2027-01-20", title:"Nasheed Night — Live", place:"Dhaka, Bangladesh"},  */
 const EVENTS=[
-  {date:"2026-12-12", key:"ev1", place:"Dhaka, Bangladesh"},
-  {date:"2026-12-26", key:"ev2", place:"Chattogram, Bangladesh"},
-  {date:"2027-01-16", key:"ev3", place:"London, UK"},
-  {date:"2027-02-07", key:"ev4", place:"YouTube · Facebook"}
 ];
 /* ======================================================================= */
 
@@ -678,15 +674,15 @@ bio_p1:"Rooted in the Bengali tradition of devotional song and inspired by the w
 bio_p2:"From studio releases to live mahfils, the aim is always the same: to make remembrance beautiful, and to leave every listener a little closer to peace.",
 verse:"“Verily, in the remembrance of Allah do hearts find rest.” — Ar-Ra‘d 13:28",
 label_live:"live dates",on_stage:"On <em>stage</em>",family_title:"Join the <em>Risha</em> family",
-family_desc:"New releases, live dates and behind-the-scenes — straight to your inbox. No noise, just remembrance.",
+family_desc:"New releases, live dates and behind-the-scenes — follow along wherever you listen. No noise, just remembrance.",yt_sub:"Subscribe on YouTube",
 subscribe:"Subscribe",label_booking:"contact",invite:"Invite <em>Rajiya</em>",
 booking_desc:"For mahfils, cultural programmes, studio collaborations and international events, please get in touch with management.",
 c_email:"Email",f_name:"Your name",f_contact:"Phone / email",f_type:"Event type",f_city:"City / country",f_details:"Date &amp; details",
 send:"Send request",open_yt:"Open on YouTube",details:"Details",video_n:"Video {n}",
 opt_mahfil:"Mahfil",opt_cultural:"Cultural event",opt_studio:"Studio recording",opt_collab:"Collaboration",opt_intl:"International",
-join_ok:"JazakAllahu khayran — welcome to the family!",
+
 form_ok:"Thank you! Please confirm by emailing rupalikonthostudio@gmail.com — we'll get back to you, in shaa Allah.",
-ev1:"Annual Islamic Cultural Evening",ev2:"Nasheed Night — Live",ev3:"Community Mahfil",ev4:"Online Live — Hamd &amp; Naat"
+
 },
 bn:{
 next_in:"পরবর্তী অনুষ্ঠান শুরু হতে বাকি",cd_d:"দিন",cd_h:"ঘণ্টা",cd_m:"মিনিট",cd_s:"সেকেন্ড",
@@ -700,15 +696,15 @@ bio_p1:"বাংলা ইসলামী সংগীতের ঐতিহ্
 bio_p2:"স্টুডিও রেকর্ডিং থেকে লাইভ মাহফিল — লক্ষ্য সবসময় একটাই: আল্লাহর স্মরণকে সুন্দর করে তোলা, আর প্রতিটি শ্রোতাকে একটু বেশি প্রশান্তির কাছে নিয়ে যাওয়া।",
 verse:"“জেনে রাখো, আল্লাহর স্মরণেই হৃদয় প্রশান্ত হয়।” — সূরা আর-রা'দ ১৩:২৮",
 label_live:"আসন্ন অনুষ্ঠান",on_stage:"মঞ্চে <em>দেখা হবে</em>",family_title:"রিশা <em>পরিবারে</em> যোগ দিন",
-family_desc:"নতুন গজল, অনুষ্ঠানের খবর আর পর্দার পেছনের গল্প — সরাসরি আপনার ইনবক্সে।",
+family_desc:"নতুন নাশীদ, অনুষ্ঠানের খবর আর পর্দার পেছনের গল্প — আপনার পছন্দের প্ল্যাটফর্মে সাথে থাকুন।",yt_sub:"YouTube-এ সাবস্ক্রাইব করুন",
 subscribe:"সাবস্ক্রাইব",label_booking:"যোগাযোগ",invite:"আমন্ত্রণ <em>জানান</em>",
 booking_desc:"মাহফিল, সাংস্কৃতিক অনুষ্ঠান, স্টুডিও কোলাবরেশন ও আন্তর্জাতিক অনুষ্ঠানের জন্য ম্যানেজমেন্টের সাথে যোগাযোগ করুন।",
 c_email:"ইমেইল",f_name:"আপনার নাম",f_contact:"ফোন / ইমেইল",f_type:"অনুষ্ঠানের ধরন",f_city:"শহর / দেশ",f_details:"তারিখ ও বিস্তারিত",
 send:"অনুরোধ পাঠান",open_yt:"YouTube-এ খুলুন",details:"বিস্তারিত",video_n:"ভিডিও {n}",
 opt_mahfil:"ওয়াজ মাহফিল",opt_cultural:"সাংস্কৃতিক অনুষ্ঠান",opt_studio:"স্টুডিও রেকর্ডিং",opt_collab:"কোলাবরেশন",opt_intl:"আন্তর্জাতিক অনুষ্ঠান",
-join_ok:"জাযাকাল্লাহু খাইরান! রিশা পরিবারে আপনাকে স্বাগতম।",
+
 form_ok:"ধন্যবাদ! অনুগ্রহ করে rupalikonthostudio@gmail.com-এ ইমেইল করে নিশ্চিত করুন — ইনশাআল্লাহ দ্রুত উত্তর দেওয়া হবে।",
-ev1:"বার্ষিক ইসলামী সাংস্কৃতিক সন্ধ্যা",ev2:"নাশীদ সন্ধ্যা — লাইভ",ev3:"কমিউনিটি মাহফিল",ev4:"অনলাইন লাইভ — হামদ ও নাত"
+
 },
 hi:{
 next_in:"अगला कार्यक्रम शुरू होने में",cd_d:"दिन",cd_h:"घंटे",cd_m:"मिनट",cd_s:"सेकंड",
@@ -722,15 +718,15 @@ bio_p1:"बांग्ला भक्ति-संगीत की परं�
 bio_p2:"स्टूडियो रिलीज़ से लेकर लाइव महफ़िलों तक, मक़सद हमेशा एक ही है: अल्लाह की याद को खूबसूरत बनाना, और हर श्रोता को सुकून के थोड़ा और क़रीब ले जाना।",
 verse:"“सुन लो! अल्लाह की याद ही से दिलों को सुकून मिलता है।” — सूरह अर-रअद 13:28",
 label_live:"आगामी कार्यक्रम",on_stage:"मंच पर <em>मुलाक़ात</em>",family_title:"<em>रिशा</em> परिवार से जुड़ें",
-family_desc:"नई रिलीज़, कार्यक्रमों की ख़बर और पर्दे के पीछे की झलकियाँ — सीधे आपके इनबॉक्स में।",
+family_desc:"नई रिलीज़, कार्यक्रमों की ख़बर और पर्दे के पीछे की झलकियाँ — अपने पसंदीदा प्लेटफ़ॉर्म पर जुड़े रहें।",yt_sub:"YouTube पर सब्सक्राइब करें",
 subscribe:"सब्सक्राइब करें",label_booking:"संपर्क",invite:"<em>आमंत्रित</em> करें",
 booking_desc:"महफ़िल, सांस्कृतिक कार्यक्रम, स्टूडियो सहयोग और अंतरराष्ट्रीय आयोजनों के लिए प्रबंधन से संपर्क करें।",
 c_email:"ईमेल",f_name:"आपका नाम",f_contact:"फ़ोन / ईमेल",f_type:"कार्यक्रम का प्रकार",f_city:"शहर / देश",f_details:"तारीख़ और विवरण",
 send:"अनुरोध भेजें",open_yt:"YouTube पर खोलें",details:"विवरण",video_n:"वीडियो {n}",
 opt_mahfil:"महफ़िल",opt_cultural:"सांस्कृतिक कार्यक्रम",opt_studio:"स्टूडियो रिकॉर्डिंग",opt_collab:"सहयोग",opt_intl:"अंतरराष्ट्रीय कार्यक्रम",
-join_ok:"जज़ाकल्लाहु ख़ैरन! रिशा परिवार में आपका स्वागत है।",
+
 form_ok:"शुक्रिया! कृपया rupalikonthostudio@gmail.com पर ईमेल करके पुष्टि करें — इन शा अल्लाह हम जल्द जवाब देंगे।",
-ev1:"वार्षिक इस्लामी सांस्कृतिक संध्या",ev2:"नशीद नाइट — लाइव",ev3:"कम्युनिटी महफ़िल",ev4:"ऑनलाइन लाइव — हम्द और नात"
+
 },
 ur:{
 next_in:"اگلا پروگرام شروع ہونے میں",cd_d:"دن",cd_h:"گھنٹے",cd_m:"منٹ",cd_s:"سیکنڈ",
@@ -744,15 +740,15 @@ bio_p1:"بنگالی عقیدتی موسیقی کی روایت میں پروان
 bio_p2:"اسٹوڈیو ریلیز سے لے کر لائیو محافل تک، مقصد ہمیشہ ایک ہی ہے: اللہ کے ذکر کو خوبصورت بنانا، اور ہر سننے والے کو سکون کے تھوڑا اور قریب لے جانا۔",
 verse:"”سن لو! اللہ کے ذکر ہی سے دلوں کو اطمینان ملتا ہے۔“ — سورۃ الرعد ۱۳:۲۸",
 label_live:"آنے والے پروگرام",on_stage:"اسٹیج پر <em>ملاقات</em>",family_title:"<em>ریشا</em> خاندان میں شامل ہوں",
-family_desc:"نئی ریلیز، پروگراموں کی خبریں اور پسِ پردہ جھلکیاں — براہِ راست آپ کے ان باکس میں۔",
+family_desc:"نئی ریلیز، پروگراموں کی خبریں اور پسِ پردہ جھلکیاں — اپنے پسندیدہ پلیٹ فارم پر ساتھ رہیں۔",yt_sub:"YouTube پر سبسکرائب کریں",
 subscribe:"سبسکرائب کریں",label_booking:"رابطہ",invite:"<em>دعوت</em> دیں",
 booking_desc:"محافل، ثقافتی پروگراموں، اسٹوڈیو تعاون اور بین الاقوامی تقریبات کے لیے انتظامیہ سے رابطہ کریں۔",
 c_email:"ای میل",f_name:"آپ کا نام",f_contact:"فون / ای میل",f_type:"پروگرام کی قسم",f_city:"شہر / ملک",f_details:"تاریخ اور تفصیلات",
 send:"درخواست بھیجیں",open_yt:"یوٹیوب پر کھولیں",details:"تفصیلات",video_n:"ویڈیو {n}",
 opt_mahfil:"محفل",opt_cultural:"ثقافتی پروگرام",opt_studio:"اسٹوڈیو ریکارڈنگ",opt_collab:"تعاون",opt_intl:"بین الاقوامی پروگرام",
-join_ok:"جزاک اللہ خیراً! ریشا خاندان میں خوش آمدید۔",
+
 form_ok:"شکریہ! براہِ کرم rupalikonthostudio@gmail.com پر ای میل کر کے تصدیق کریں — ان شاء اللہ ہم جلد جواب دیں گے۔",
-ev1:"سالانہ اسلامی ثقافتی شام",ev2:"نشید نائٹ — لائیو",ev3:"کمیونٹی محفل",ev4:"آن لائن لائیو — حمد و نعت"
+
 },
 ar:{
 next_in:"الحفل القادم بعد",cd_d:"يوم",cd_h:"ساعة",cd_m:"دقيقة",cd_s:"ثانية",
@@ -766,15 +762,15 @@ bio_p1:"نشأت في تقاليد الإنشاد البنغالي، واستل�
 bio_p2:"من إصدارات الاستوديو إلى المحافل الحيّة، الغاية واحدة دائماً: أن يكون الذِّكر جميلاً، وأن يقترب كل مستمع خطوةً من السكينة.",
 verse:"— سورة الرعد، الآية ٢٨",
 label_live:"الحفلات القادمة",on_stage:"على <em>المسرح</em>",family_title:"انضم إلى عائلة <em>ريشا</em>",
-family_desc:"الإصدارات الجديدة، ومواعيد الحفلات، وما وراء الكواليس — مباشرةً إلى بريدك.",
+family_desc:"الإصدارات الجديدة، ومواعيد الحفلات، وما وراء الكواليس — تابعونا على منصّتكم المفضّلة.",yt_sub:"اشترك على YouTube",
 subscribe:"اشترك",label_booking:"التواصل",invite:"وجّه <em>دعوة</em>",
 booking_desc:"للمحافل والفعاليات الثقافية والتعاون في الاستوديو والمناسبات الدولية، يُرجى التواصل مع الإدارة.",
 c_email:"البريد الإلكتروني",f_name:"اسمك",f_contact:"الهاتف / البريد الإلكتروني",f_type:"نوع المناسبة",f_city:"المدينة / الدولة",f_details:"التاريخ والتفاصيل",
 send:"أرسل الطلب",open_yt:"افتح على يوتيوب",details:"التفاصيل",video_n:"فيديو {n}",
 opt_mahfil:"محفل",opt_cultural:"فعالية ثقافية",opt_studio:"تسجيل في الاستوديو",opt_collab:"تعاون",opt_intl:"مناسبة دولية",
-join_ok:"جزاكم الله خيراً! أهلاً بك في عائلة ريشا.",
+
 form_ok:"شكراً لك! يُرجى التأكيد بمراسلة rupalikonthostudio@gmail.com — وسنرد عليك قريباً إن شاء الله.",
-ev1:"الأمسية الثقافية الإسلامية السنوية",ev2:"ليلة الأناشيد — مباشر",ev3:"محفل المجتمع",ev4:"بث مباشر — حمد ونعت"
+
 }
 };
 
@@ -816,9 +812,9 @@ document.addEventListener("click",()=>$("#langsel").classList.remove("open"));
 
 /* countdown to next event */
 function tickCountdown(){
-  const now=Date.now(),next=EVENTS.map(e=>({...e,ts:new Date(e.date+"T18:00:00+06:00").getTime()})).find(e=>e.ts>now);
+  const now=Date.now(),next=upcoming().map(e=>({...e,ts:new Date(e.date+"T18:00:00+06:00").getTime()})).find(e=>e.ts>now);
   const box=$("#countdown");if(!next){box.style.display="none";return}
-  $("#cdName").innerHTML=t(next.key)+" · "+next.place;
+  $("#cdName").innerHTML=(next.key?t(next.key):next.title)+" · "+next.place;
   let s=Math.floor((next.ts-now)/1000);const f=n=>String(n).padStart(2,"0");
   $("#cdD").textContent=f(Math.floor(s/86400));s%=86400;$("#cdH").textContent=f(Math.floor(s/3600));s%=3600;
   $("#cdM").textContent=f(Math.floor(s/60));$("#cdS").textContent=f(s%60);
@@ -871,9 +867,13 @@ $("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeVideo()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo()});
 
 /* events */
+function upcoming(){const today=new Date().toISOString().slice(0,10);return EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date<b.date?-1:1)}
 function renderEvents(){
-  $("#events").innerHTML=EVENTS.map(e=>{const d=new Date(e.date+"T12:00:00");
-    return `<div class="ev rv in"><div class="d">${d.toLocaleDateString(LANG,{day:"numeric",month:"short"})}<small>${d.toLocaleDateString(LANG,{year:"numeric"})}</small></div><div class="n" data-i18n="${e.key}">${t(e.key)}</div><div class="p">${e.place}</div><a class="s" href="#contact"><span data-i18n="details">${t("details")}</span></a></div>`}).join("");
+  const list=upcoming(),on=list.length>0;
+  $("#live").hidden=!on;document.querySelectorAll(".live-link").forEach(a=>a.hidden=!on);
+  $("#contactNo").textContent=on?"05":"04";
+  $("#events").innerHTML=list.map(e=>{const d=new Date(e.date+"T12:00:00");
+    return `<div class="ev rv in"><div class="d">${d.toLocaleDateString(LANG,{day:"numeric",month:"short"})}<small>${d.toLocaleDateString(LANG,{year:"numeric"})}</small></div><div class="n" ${e.key?`data-i18n="${e.key}"`:""}>${e.key?t(e.key):e.title}</div><div class="p">${e.place}</div><a class="s" href="#contact"><span data-i18n="details">${t("details")}</span></a></div>`}).join("");
 }
 renderEvents();
 
@@ -923,7 +923,6 @@ setTimeout(()=>$(".hero .split").classList.add("in"),150);
 tickCountdown();setInterval(tickCountdown,1000);
 
 /* forms */
-$("#joinForm").addEventListener("submit",e=>{e.preventDefault();$("#joinOk").textContent=t("join_ok");e.target.reset()});
 $("#bookForm").addEventListener("submit",e=>{e.preventDefault();const v=i=>$("#f"+i).value.trim();const body=`Name: ${v(1)}\nPhone / email: ${v(2)}\nEvent type: ${v(3)}\nCity / country: ${v(4)}\n\n${v(5)}`;location.href="mailto:rupalikonthostudio@gmail.com?subject="+encodeURIComponent("Booking request – "+v(1))+"&body="+encodeURIComponent(body);const ok=$("#formOk");ok.style.display="block";ok.textContent=t("form_ok");e.target.reset()});
 $("#yr").textContent=new Date().getFullYear();
 </script>

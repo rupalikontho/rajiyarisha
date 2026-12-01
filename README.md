@@ -8,7 +8,7 @@ Hosted on GitHub Pages. Five languages, each with its own page:
 ## How to edit
 1. Edit **`src/template.html`** — never the generated `index.html` / `bn/` / `hi/` / `ur/` / `ar/` files.
    - Videos: search for `const VIDEOS` (YouTube IDs; titles & thumbnails load automatically)
-   - Events: `const EVENTS`
+   - Events: `const EVENTS` (leave it empty to hide the live section; past dates drop off automatically)
    - All text in all languages: `const I18N`
    - Page titles/descriptions per language: top of `build.py`
 2. Run `python3 build.py` (needs Python 3 + Node.js). It rebuilds all language pages and `sitemap.xml`.
